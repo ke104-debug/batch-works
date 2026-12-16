@@ -1,0 +1,8 @@
+Blender 4.2.5 LTS (hash 27be13ad2d5a built 2024-12-17 01:31:17)
+Traceback (most recent call last):
+  File "/home/runner/work/batch-works/batch-works/scripts/video/blender/ep_gen.py", line 22, in <module>
+    exec(open(KIT / "kit_core.py").read())
+  File "<string>", line 16, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: 'video/020/beats.json'
+
+Blender quit
