@@ -1,0 +1,99 @@
+name: blender-real
+
+# 写実寄りの版を Cycles で描く。全編は6つに分けて同時に描き、最後につなげる。
+# scripts/video/blender/REAL_JOB の中身: <スクリプト> <動画フォルダ> <preview|full>
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - scripts/video/blender/REAL_JOB
+
+permissions:
+  contents: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      mode: ${{ steps.p.outputs.mode }}
+      ranges: ${{ steps.p.outputs.ranges }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          read SCRIPT VDIR MODE < scripts/video/blender/REAL_JOB
+          echo "mode=$MODE" >> $GITHUB_OUTPUT
+          python3 - "$VDIR" >> $GITHUB_OUTPUT <<'EOF'
+          import json, sys
+          t = json.load(open(sys.argv[1] + "/beats.json"))["total"]
+          last = int(round(t * 24)) + 1
+          n = 8
+          step = -(-last // n)
+          rs = [f"{1 + i * step}-{min((i + 1) * step, last)}" for i in range(n)]
+          print("ranges=" + json.dumps(rs))
+          EOF
+
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        range: ${{ fromJSON(needs.plan.outputs.mode == 'preview' && '["preview"]' || needs.plan.outputs.ranges) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Blenderと素材の準備
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libegl1 libgl1 libxi6 libxxf86vm1 libxfixes3 libxrender1 libsm6 libxkbcommon0 xvfb > /dev/null
+          for u in https://download.blender.org/release/Blender4.2/blender-4.2.5-linux-x64.tar.xz https://mirrors.ocf.berkeley.edu/blender/release/Blender4.2/blender-4.2.5-linux-x64.tar.xz; do
+            curl -fsSL --retry 5 --retry-delay 10 -o /tmp/b.tar.xz "$u" && break
+          done
+          sudo tar xJf /tmp/b.tar.xz -C /opt
+          sudo ln -sf /opt/blender-4.2.5-linux-x64/blender /usr/local/bin/blender
+          A=scripts/video/assets
+          mkdir -p $A
+          P=https://dl.polyhaven.org/file/ph-assets
+          curl -fsSL --retry 3 -o $A/sky.hdr $P/HDRIs/hdr/2k/kloofendal_48d_partly_cloudy_puresky_2k.hdr || rm -f $A/sky.hdr
+          curl -fsSL --retry 3 -o $A/grass_diff.jpg $P/Textures/jpg/1k/aerial_grass_rock/aerial_grass_rock_diff_1k.jpg || rm -f $A/grass_diff.jpg
+          curl -fsSL --retry 3 -o $A/grass_nor.jpg $P/Textures/jpg/1k/aerial_grass_rock/aerial_grass_rock_nor_gl_1k.jpg || rm -f $A/grass_nor.jpg
+          curl -fsSL --retry 3 -o $A/wood_diff.jpg $P/Textures/jpg/1k/wood_table_001/wood_table_001_diff_1k.jpg || rm -f $A/wood_diff.jpg
+          curl -fsSL --retry 3 -o $A/wood_nor.jpg $P/Textures/jpg/1k/wood_table_001/wood_table_001_nor_gl_1k.jpg || rm -f $A/wood_nor.jpg
+          ls -la $A
+      - name: 描画
+        run: |
+          read SCRIPT VDIR MODE < scripts/video/blender/REAL_JOB
+          mkdir -p /tmp/out
+          blender -b -P scripts/video/blender/$SCRIPT -- $VDIR/beats.json /tmp/out ${{ matrix.range }} 2>&1 | tee /tmp/out/log_${{ matrix.range }}.txt | grep -E "PREVIEW|ANIM_DONE|Error|rror|Traceback|Fra:.*Sample 20/20" | tail -60
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frames-${{ matrix.range }}
+          path: /tmp/out
+          retention-days: 2
+
+  join:
+    needs: [plan, render]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: /tmp/parts
+      - name: つなげて保存
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          read SCRIPT VDIR MODE < scripts/video/blender/REAL_JOB
+          OUT=$VDIR/render_real
+          mkdir -p $OUT
+          cp /tmp/parts/*/log_*.txt $OUT/ || true
+          if [ "$MODE" = preview ]; then
+            cp /tmp/parts/*/pv_*.png $OUT/
+          else
+            mkdir -p /tmp/all && cp /tmp/parts/*/f_*.jpg /tmp/all/
+            ffmpeg -v error -y -framerate 24 -i /tmp/all/f_%04d.jpg -c:v libx264 -crf 17 -pix_fmt yuv420p $OUT/silent.mp4
+          fi
+          git config user.name "oku-plan-bot"
+          git config user.email "oku-plan-bot@users.noreply.github.com"
+          git add $OUT
+          git diff --cached --quiet || git commit -m "写実版の描画 $MODE $(date +%F)"
+          git pull --rebase -q || true
+          git push

@@ -1,0 +1,60 @@
+name: blender-video
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - scripts/video/blender/**
+      - video/*/beats.json
+      - .github/workflows/blender-video.yml
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 素材の取得
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ ! -f scripts/video/assets/models/rock_07/rock_07.bin ]; then
+            gh release download video-assets-v2 --pattern 'video_assets_lib.zip' --dir /tmp || echo "素材リリースを取得できなかったため、素材なしで続行します"
+            if [ -f /tmp/video_assets_lib.zip ]; then unzip -o -q /tmp/video_assets_lib.zip; fi
+          fi
+      - name: Blenderの準備
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libegl1 libgl1 libglx-mesa0 libgl1-mesa-dri libxi6 libxxf86vm1 libxfixes3 libxrender1 libsm6 libxkbcommon0 xvfb > /dev/null
+          for u in https://download.blender.org/release/Blender4.2/blender-4.2.5-linux-x64.tar.xz https://mirrors.ocf.berkeley.edu/blender/release/Blender4.2/blender-4.2.5-linux-x64.tar.xz; do
+            curl -fsSL --retry 5 --retry-delay 10 -o /tmp/b.tar.xz "$u" && break
+          done
+          sudo tar xJf /tmp/b.tar.xz -C /opt
+          sudo ln -sf /opt/blender-4.2.5-linux-x64/blender /usr/local/bin/blender
+          blender --version | head -1
+      - name: 描画
+        run: |
+          MODE=$(cat scripts/video/blender/MODE)
+          read SCRIPT VDIR < scripts/video/blender/JOB
+          mkdir -p $VDIR/render
+          if [ "$MODE" = preview ]; then
+            xvfb-run -a blender -b -P scripts/video/blender/$SCRIPT -- $VDIR/beats.json $VDIR/render preview 2>&1 | tee $VDIR/render/log.txt | grep -E "PREVIEW|DBG|Error|rror|Traceback" | head -80
+          else
+            xvfb-run -a blender -b -P scripts/video/blender/$SCRIPT -- $VDIR/beats.json /tmp/frames 2>&1 | tee $VDIR/render/log.txt | grep -E "ANIM_DONE|Error|rror|Traceback" | head -40
+            if ls /tmp/frames/f_*.jpg > /dev/null 2>&1; then
+              ffmpeg -v error -y -framerate 24 -i /tmp/frames/f_%04d.jpg -c:v libx264 -crf 18 -pix_fmt yuv420p $VDIR/render/silent.mp4
+            else
+              echo "フレームが生成されなかったため、組立（ffmpeg）をスキップして正常終了します。バリデータRETURN等の理由は $VDIR/render/log.txt を参照してください"
+            fi
+          fi
+      - name: 結果を保存
+        if: always()
+        run: |
+          git config user.name "oku-plan-bot"
+          git config user.email "oku-plan-bot@users.noreply.github.com"
+          git add video || true
+          git diff --cached --quiet || git commit -m "Blenderの描画 $(date +%F)"
+          git pull --rebase -q || true
+          git push
