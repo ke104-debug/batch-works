@@ -1,0 +1,121 @@
+{
+  "beats": [
+    {
+      "name": "hook",
+      "text": "Three barrels must cross the lake. He lashes four logs into a raft.",
+      "start": 0.25,
+      "dur": 3.1
+    },
+    {
+      "name": "f1",
+      "text": "But the loose logs roll apart, and the raft breaks up under him.",
+      "start": 3.42,
+      "dur": 3.0
+    },
+    {
+      "name": "w1",
+      "text": "So he chops one fat log hollow. A dugout canoe.",
+      "start": 6.49,
+      "dur": 3.0
+    },
+    {
+      "name": "f2",
+      "text": "But the round hull rolls over, and the dugout capsizes.",
+      "start": 9.56,
+      "dur": 2.9
+    },
+    {
+      "name": "w2",
+      "text": "So he builds flat: a plank bottom, ribs, and wide sides.",
+      "start": 12.53,
+      "dur": 3.1
+    },
+    {
+      "name": "r2",
+      "text": "It floats flat and steady. One barrel rides dry.",
+      "start": 15.7,
+      "dur": 2.9
+    },
+    {
+      "name": "f3",
+      "text": "But the seams leak. Water creeps in, and the boat swamps.",
+      "start": 18.67,
+      "dur": 3.0
+    },
+    {
+      "name": "w3",
+      "text": "So he caulks every seam with oakum and hot pitch.",
+      "start": 21.74,
+      "dur": 3.0
+    },
+    {
+      "name": "r3",
+      "text": "Bone dry. All three barrels load aboard.",
+      "start": 24.81,
+      "dur": 2.9
+    },
+    {
+      "name": "slow",
+      "text": "But oars crawl. The far shore stays far away.",
+      "start": 27.78,
+      "dur": 2.9
+    },
+    {
+      "name": "w4",
+      "text": "So he plants a mast and raises a sail.",
+      "start": 30.75,
+      "dur": 3.0
+    },
+    {
+      "name": "f4",
+      "text": "But one gust heels it over, and the sail drags him under.",
+      "start": 33.82,
+      "dur": 3.0
+    },
+    {
+      "name": "w5",
+      "text": "So he hangs a deep keel and loads stones low.",
+      "start": 36.89,
+      "dur": 3.1
+    },
+    {
+      "name": "r4",
+      "text": "The next gust hits. It heels, pauses, and stands back up.",
+      "start": 40.06,
+      "dur": 2.9
+    },
+    {
+      "name": "cross",
+      "text": "Now it runs. Spray flies, and the shore rushes closer.",
+      "start": 43.03,
+      "dur": 3.0
+    },
+    {
+      "name": "duck",
+      "text": "A duck lands on the bow. First passenger, no ticket.",
+      "start": 46.1,
+      "dur": 2.6
+    },
+    {
+      "name": "win",
+      "text": "He rolls the barrels ashore. Delivered, dry, and upright.",
+      "start": 48.77,
+      "dur": 3.0
+    },
+    {
+      "name": "payoff",
+      "text": "Real dugout canoes crossed lakes ten thousand years ago.",
+      "start": 51.84,
+      "dur": 2.9
+    },
+    {
+      "name": "end",
+      "text": "Four failures built the boat. Congratulations, you built a sailboat.",
+      "start": 54.81,
+      "dur": 3.2
+    }
+  ],
+  "total": 58.08,
+  "voice": "am_michael",
+  "lead": 0.25
+}

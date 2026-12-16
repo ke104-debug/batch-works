@@ -1,0 +1,84 @@
+{
+ "episode": "027",
+ "stage": "staging",
+ "topic_score": null,
+ "script_check": "pass",
+ "design_check": "pass",
+ "render": null,
+ "eval": {
+  "panel_status": "incomplete",
+  "judges": [
+   {
+    "judge": "gemini",
+    "model": "gemini-3.8-flash",
+    "verdict": "reject",
+    "scores": {
+     "shape": 2,
+     "texture": 2,
+     "environment": 2,
+     "character": 2,
+     "motion": 2,
+     "format": 3
+    },
+    "reasons": [
+     "00:00〜00:02等でキャラクターが円柱や球の単純なプリミティブ形状で構成されている",
+     "00:03〜00:06等の動作や落下アクションがぎこちなく、物理的な説得力に欠ける",
+     "00:37〜00:39に極端な暗転や視界不良カットがありカメラワークが不安定",
+     "全体を通して背景や木、水面の質感が平坦でCycles級のリッチな陰影表現に至っていない"
+    ],
+    "biggest_gap": "アセットおよびキャラクターが単純なプリミティブ形状のままで、質感・ディテール・自然なアニメーション表現が不足している点"
+   },
+   {
+    "judge": "groq",
+    "error": "qwen/qwen3.8-27b: HTTP 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m879fnzzegzbcrwxwc0eykmc` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested "
+   },
+   {
+    "judge": "openrouter",
+    "model": "meta/muse-ember-1.1:free",
+    "verdict": "reject",
+    "scores": {
+     "shape": 1,
+     "texture": 2,
+     "environment": 1,
+     "character": 1,
+     "motion": 1,
+     "format": 2
+    },
+    "reasons": [
+     "冒頭フレームの後ろ姿は赤い胴体・青い脚・腕がすべて単色の円柱と箱、頭も球体で、T字に棒立ちするブロックキャラそのもの",
+     "全編が同じ芝生・池・球体樹木・樽のセットで続き、場所や環境の作り込みが変わらず、小道具が増えるだけ",
+     "服・肌・樹木・地面はベタ塗りで質感がなく、木目と水面以外Cycles級の陰影や実アセット感がない",
+     "2枚目の横向き立ち、6枚目の水没、7枚目の船上など姿勢が不自然に折れ曲がり、作業や失敗への反応として自然に動いて見えない",
+     "後半の船も平たい三角帆と板のプリミティブのままで、対象が大きく詳細になっていく連鎖がない"
+    ],
+    "biggest_gap": "実アセットと質感のある3Dではなく、単色プリミティブの積み重ねと棒立ちキャラに見える点"
+   }
+  ]
+ },
+ "verdict": "incomplete",
+ "retry_count": 0,
+ "returns": [],
+ "discard_reason": null,
+ "history": [
+  {
+   "ts": "2026-12-16T00:13:39+00:00",
+   "event": "init",
+   "detail": "This Boat Takes 4 Failures to Cross the Lake - designed for blender-real (GitHub Actions) following ep_choco_real architecture"
+  },
+  {
+   "ts": "2026-12-16T00:13:39+00:00",
+   "event": "advance",
+   "detail": "-> staging"
+  },
+  {
+   "ts": "2026-12-16T00:13:39+00:00",
+   "event": "set",
+   "detail": "script_check=pass, design_check=pass (validate_scene.py PASS: 19 beats, 29 props, 19 asset props), render=None; ep_027.py follows ep_choco_real.py CLI (beats.json, out, preview|range), Cycles CPU 10 samples 540x960"
+  },
+  {
+   "ts": "2026-12-16T00:57:28+00:00",
+   "event": "note",
+   "detail": "local Blender 4.2.5 smoke test with the real Poly Haven assets: representative frames (hook/f1/w1/r2/f3/w4/f4/cross) rendered and visually checked; fixed upright-log rotation keys, cross-beat bezier drift (CONSTANT before cuts), interior water plane (added hull floor), cross camera tracking (LINEAR boat keys + mid camera key)"
+  }
+ ]
+}

@@ -1,0 +1,717 @@
+{
+  "mood": {
+    "f1": [
+      0.4,
+      0.5,
+      0.62
+    ],
+    "f2": [
+      0.38,
+      0.48,
+      0.6
+    ],
+    "f3": [
+      0.42,
+      0.5,
+      0.58
+    ],
+    "f4": [
+      0.35,
+      0.45,
+      0.6
+    ],
+    "win": [
+      0.8,
+      0.65,
+      0.4
+    ],
+    "end": [
+      0.78,
+      0.62,
+      0.38
+    ]
+  },
+  "ground": [
+    0.36,
+    0.4,
+    0.28
+  ],
+  "environment": {
+    "ground_texture": "aerial_grass_rock",
+    "background": "hdri:kloofendal_48d_partly_cloudy_puresky",
+    "scatter": [
+      "fern_02",
+      "rock_07",
+      "boulder_01",
+      "dead_quiver_branch_01"
+    ]
+  },
+  "escalation": "lashed log raft (3.0m, deck at water level) -> hollowed dugout (4.2m) -> flat-bottom plank boat (5.0m, ribs and wide sides) -> caulked plank boat carrying all 3 barrels -> sailing boat with 5.2m mast, deep keel and stone ballast (6.0m hull): the craft grows from a knee-high raft to a masted boat roughly 4x taller and twice as long, ending on the widest pull-back of the piece",
+  "beats": {
+    "hook": {
+      "temp": [
+        {
+          "kind": "asset",
+          "slug": "wooden_barrels_01",
+          "name": "barrel1",
+          "loc": [
+            -0.9,
+            0.2,
+            0.45
+          ],
+          "scale": 0.9
+        },
+        {
+          "kind": "asset",
+          "slug": "wooden_barrels_01",
+          "name": "barrel2",
+          "loc": [
+            -0.3,
+            0.2,
+            0.45
+          ],
+          "scale": 0.9
+        },
+        {
+          "kind": "asset",
+          "slug": "old_military_crate",
+          "name": "crate1",
+          "loc": [
+            0.5,
+            0.3,
+            0.4
+          ],
+          "scale": 0.8
+        },
+        {
+          "kind": "cyl",
+          "name": "log1",
+          "loc": [
+            0,
+            1.2,
+            0.15
+          ],
+          "scale": 1.0,
+          "texture": "wood"
+        }
+      ],
+      "camera": {
+        "move": "push_in",
+        "from": "wide home shore with barrels and lake behind",
+        "to": "hero lashing the four logs at the water edge"
+      },
+      "character_action": "hero drags the logs together and hauls the rope lashings tight",
+      "environment": [
+        "grass home shore",
+        "lake and far shore behind",
+        "three cargo barrels waiting"
+      ]
+    },
+    "f1": {
+      "temp": [
+        {
+          "kind": "cyl",
+          "name": "logA",
+          "loc": [
+            -0.3,
+            3.0,
+            0.05
+          ],
+          "scale": 1.0,
+          "texture": "wood"
+        },
+        {
+          "kind": "cyl",
+          "name": "logB",
+          "loc": [
+            0.3,
+            3.0,
+            0.05
+          ],
+          "scale": 1.0,
+          "texture": "wood"
+        },
+        {
+          "kind": "asset",
+          "slug": "wooden_barrels_01",
+          "name": "barrel0",
+          "loc": [
+            0.8,
+            3.2,
+            0.1
+          ],
+          "scale": 0.9
+        }
+      ],
+      "events": [
+        {
+          "type": "scatter",
+          "prop": "logA",
+          "at": 0.45
+        },
+        {
+          "type": "sink",
+          "prop": "logB",
+          "at": 0.6
+        }
+      ],
+      "face": "shocked",
+      "camera": {
+        "move": "low_tracking",
+        "from": "water level beside the raft",
+        "to": "logs rolling apart under the hero"
+      },
+      "character_action": "hero windmills his arms on the rolling logs, then drops into the lake with a splash",
+      "environment": [
+        "open lake water",
+        "ripples spreading from the raft",
+        "far shore far behind"
+      ],
+      "failure_visual": "the lashings slip, the four logs roll away from each other and sink one by one; the hero and the barrel drop into the water",
+      "scene_transition": "cut from the shore to water level out on the lake; the finished raft is afloat for the first time"
+    },
+    "w1": {
+      "add": [
+        {
+          "kind": "asset",
+          "slug": "dead_quiver_branch_01",
+          "name": "branch1",
+          "loc": [
+            1.2,
+            -0.4,
+            0.3
+          ],
+          "scale": 1.2
+        },
+        {
+          "kind": "cyl",
+          "name": "fatlog",
+          "loc": [
+            0,
+            0.4,
+            0.35
+          ],
+          "scale": 1.0,
+          "texture": "wood"
+        }
+      ],
+      "camera": {
+        "move": "close_push",
+        "from": "hero shoulder height",
+        "to": "adze biting into the fat log, chips flying"
+      },
+      "character_action": "hero swings the adze in a steady rhythm, hollowing the log; chips burst out at every stroke",
+      "environment": [
+        "shore work patch",
+        "wood chips piling up",
+        "the lake calm behind him"
+      ],
+      "scene_transition": "hard cut back to the shore work patch; a single fat log replaces the scattered raft logs"
+    },
+    "f2": {
+      "temp": [
+        {
+          "kind": "asset",
+          "slug": "wooden_bucket_01",
+          "name": "bucket1",
+          "loc": [
+            0.6,
+            5.0,
+            0.1
+          ],
+          "scale": 0.9
+        }
+      ],
+      "events": [
+        {
+          "type": "capsize",
+          "prop": "dugout",
+          "at": 0.55
+        }
+      ],
+      "face": "shocked",
+      "camera": {
+        "move": "tracking_side",
+        "from": "alongside the dugout at water level",
+        "to": "the hull rolling past vertical"
+      },
+      "character_action": "hero paddles twice, leans to correct, then goes over with the hull and surfaces spluttering",
+      "environment": [
+        "open lake",
+        "the dugout's round log hull",
+        "one barrel bobbing away"
+      ],
+      "failure_visual": "the round-bottom dugout rolls slowly, then snaps past the tipping point and capsizes; the hero and barrel spill into the lake",
+      "scene_transition": "cut to a side tracking shot on open water; the new dugout is launched and moving for the first time"
+    },
+    "w2": {
+      "add": [
+        {
+          "kind": "box",
+          "name": "keelplank",
+          "loc": [
+            0,
+            0.3,
+            0.5
+          ],
+          "scale": 1.0,
+          "texture": "wood"
+        },
+        {
+          "kind": "box",
+          "name": "rib1",
+          "loc": [
+            0.2,
+            0.3,
+            0.7
+          ],
+          "scale": 1.0,
+          "texture": "wood"
+        },
+        {
+          "kind": "asset",
+          "slug": "fern_02",
+          "name": "fern1",
+          "loc": [
+            -1.4,
+            -0.6,
+            0.2
+          ],
+          "scale": 1.0
+        }
+      ],
+      "camera": {
+        "move": "orbit_build",
+        "from": "front of the build trestles",
+        "to": "three-quarter rear as the side planks rise"
+      },
+      "character_action": "hero hammers ribs into the flat bottom, then lifts each side plank into place and nails it",
+      "environment": [
+        "build trestles on the shore",
+        "plank stack beside him",
+        "sawn timber ends and tools"
+      ],
+      "scene_transition": "cut to the shore build site seen from a new orbiting angle; a flat skeleton replaces the round log"
+    },
+    "r2": {
+      "temp": [
+        {
+          "kind": "asset",
+          "slug": "wooden_barrels_01",
+          "name": "barrel3",
+          "loc": [
+            0,
+            2.6,
+            0.75
+          ],
+          "scale": 0.9
+        }
+      ],
+      "camera": {
+        "move": "low_dolly",
+        "from": "waterline at the bow",
+        "to": "along the hull to the loaded barrel"
+      },
+      "character_action": "hero rolls the barrel down the bank, lifts it aboard in one motion, then gives a thumbs-up",
+      "environment": [
+        "shallows at the shore",
+        "flat waterline along the new hull",
+        "reeds at the edge"
+      ],
+      "scene_transition": "cut to waterline height; the plank boat floats for the first time, dead level"
+    },
+    "f3": {
+      "temp": [
+        {
+          "kind": "asset",
+          "slug": "wooden_bucket_01",
+          "name": "bucket2",
+          "loc": [
+            0.3,
+            14.0,
+            0.6
+          ],
+          "scale": 0.9
+        }
+      ],
+      "events": [
+        {
+          "type": "leak",
+          "prop": "hull",
+          "at": 0.3
+        },
+        {
+          "type": "swamp",
+          "prop": "hull",
+          "at": 0.7
+        }
+      ],
+      "face": "shocked",
+      "camera": {
+        "move": "push_in_seam",
+        "from": "inside the hull over the seams",
+        "to": "water jets threading through the plank gaps"
+      },
+      "character_action": "hero bails faster and faster with the bucket, then stands in rising water as the boat settles under him",
+      "environment": [
+        "mid-lake, shore far behind",
+        "water pooling inside the hull",
+        "barrels starting to float free"
+      ],
+      "failure_visual": "thin jets of water thread through the uncaulked seams, the inside pool rises, the gunwales sink to the waterline and the boat swamps",
+      "scene_transition": "cut to inside the hull at mid-lake; first time the camera rides inside the boat"
+    },
+    "w3": {
+      "add": [
+        {
+          "kind": "asset",
+          "slug": "barrel_03",
+          "name": "tarbarrel",
+          "loc": [
+            -0.8,
+            0.1,
+            0.45
+          ],
+          "scale": 0.85
+        },
+        {
+          "kind": "cyl",
+          "name": "pitchpot",
+          "loc": [
+            -0.4,
+            0.2,
+            0.25
+          ],
+          "scale": 1.0,
+          "material": "darkmetal"
+        }
+      ],
+      "camera": {
+        "move": "side_track",
+        "from": "stern along the hull side",
+        "to": "bow, following the pitch brush along the seam"
+      },
+      "character_action": "hero kneels and drags the pitch ladle along every seam, pressing oakum in with his thumb",
+      "environment": [
+        "boat hauled out on trestles",
+        "pitch pot steaming beside him",
+        "dark seam lines appearing one by one"
+      ],
+      "scene_transition": "cut back to the shore with the boat hauled out and tilted; the hull side fills the frame for the first time"
+    },
+    "r3": {
+      "temp": [
+        {
+          "kind": "asset",
+          "slug": "wooden_barrels_01",
+          "name": "barrel4",
+          "loc": [
+            -0.4,
+            3.2,
+            0.75
+          ],
+          "scale": 0.9
+        },
+        {
+          "kind": "asset",
+          "slug": "wooden_barrels_01",
+          "name": "barrel5",
+          "loc": [
+            0.4,
+            3.2,
+            0.75
+          ],
+          "scale": 0.9
+        }
+      ],
+      "camera": {
+        "move": "across_pan",
+        "from": "far shore looking back",
+        "to": "the loaded boat pushing off, home shore behind it"
+      },
+      "character_action": "hero loads the last barrel, dips the bucket and tips it out empty to prove the hull is dry, then pushes off",
+      "environment": [
+        "view from across the water",
+        "three barrels aboard",
+        "dry planks inside the hull"
+      ],
+      "scene_transition": "cut to the opposite side of the lake looking back; the loaded boat and home shore are seen from across for the first time"
+    },
+    "slow": {
+      "camera": {
+        "move": "slow_drift",
+        "from": "high wide side of the lake",
+        "to": "slightly closer, the boat barely moved"
+      },
+      "character_action": "hero rows with long slow strokes, wipes his forehead and slumps over the oars",
+      "environment": [
+        "huge empty lake surface",
+        "far shore still tiny",
+        "heat shimmer calm"
+      ],
+      "scene_transition": "cut to a high wide shot; the boat is suddenly small in a huge frame, showing how little distance the oars buy"
+    },
+    "w4": {
+      "add": [
+        {
+          "kind": "cyl",
+          "name": "mast",
+          "loc": [
+            0,
+            3.0,
+            2.6
+          ],
+          "scale": 1.0,
+          "texture": "wood"
+        },
+        {
+          "kind": "box",
+          "name": "sail",
+          "loc": [
+            0.3,
+            3.0,
+            3.4
+          ],
+          "scale": 1.0,
+          "material": "cloth"
+        },
+        {
+          "kind": "asset",
+          "slug": "fern_02",
+          "name": "fern2",
+          "loc": [
+            -1.2,
+            2.2,
+            0.2
+          ],
+          "scale": 1.0
+        }
+      ],
+      "camera": {
+        "move": "crane_up",
+        "from": "deck level at the mast step",
+        "to": "rising with the sail to the masthead"
+      },
+      "character_action": "hero hauls the mast upright hand over hand, then hoists the sail and ties it off, cheering",
+      "environment": [
+        "shallows by the shore",
+        "the bare mast against the sky",
+        "cloth sail snapping as it rises"
+      ],
+      "scene_transition": "cut to a low deck angle looking up; the mast rises through the frame and the vertical scale of the piece jumps"
+    },
+    "f4": {
+      "temp": [
+        {
+          "kind": "asset",
+          "slug": "wooden_barrels_01",
+          "name": "barrel6",
+          "loc": [
+            1.2,
+            12.0,
+            0.1
+          ],
+          "scale": 0.9
+        }
+      ],
+      "events": [
+        {
+          "type": "heel",
+          "prop": "sailboat",
+          "at": 0.4
+        },
+        {
+          "type": "capsize",
+          "prop": "sailboat",
+          "at": 0.75
+        }
+      ],
+      "face": "shocked",
+      "camera": {
+        "move": "across_tracking",
+        "from": "far side of the boat under sail",
+        "to": "the sail slapping the water as it capsizes"
+      },
+      "character_action": "hero scrambles to the high side, grabs the mast, then slides into the lake as the boat goes over",
+      "environment": [
+        "gust front rippling the lake dark",
+        "white sail against the sky",
+        "barrels spilling overboard"
+      ],
+      "failure_visual": "a gust front crosses the lake, the unballasted boat heels past recovery, the sail slaps flat on the water and the boat capsizes",
+      "scene_transition": "cut to the far side of the sailing boat; first time it is seen from across under full sail"
+    },
+    "w5": {
+      "add": [
+        {
+          "kind": "asset",
+          "slug": "boulder_01",
+          "name": "ballast1",
+          "loc": [
+            -0.3,
+            0.4,
+            0.5
+          ],
+          "scale": 0.7
+        },
+        {
+          "kind": "asset",
+          "slug": "rock_07",
+          "name": "ballast2",
+          "loc": [
+            0.3,
+            0.4,
+            0.5
+          ],
+          "scale": 0.7
+        },
+        {
+          "kind": "box",
+          "name": "keel",
+          "loc": [
+            0,
+            0.4,
+            0.1
+          ],
+          "scale": 1.0,
+          "texture": "wood"
+        }
+      ],
+      "camera": {
+        "move": "close_orbit",
+        "from": "under the lifted bow at the new keel",
+        "to": "inside the hull as the stones thud in low"
+      },
+      "character_action": "hero slides the deep keel fin under the hull, then lifts each ballast stone in with both hands and sets it low",
+      "environment": [
+        "boat on trestles again",
+        "stone pile on the shore",
+        "the new fin shadow under the hull"
+      ],
+      "scene_transition": "cut to a low close orbit under the hull; the keel fin is seen from below for the first time"
+    },
+    "r4": {
+      "camera": {
+        "move": "side_push",
+        "from": "alongside at water level",
+        "to": "closing on the hero bracing as the boat rights itself"
+      },
+      "character_action": "hero braces with both arms out, rides the heel, then pumps a fist as the boat stands back up",
+      "environment": [
+        "gust ripples crossing again",
+        "sail straining",
+        "spray at the bow"
+      ],
+      "scene_transition": "cut back to water level alongside; same gust, but the boat now stays on its feet"
+    },
+    "cross": {
+      "camera": {
+        "move": "aerial_track",
+        "from": "high behind the boat",
+        "to": "high ahead, far shore growing in frame"
+      },
+      "character_action": "hero steers with one hand on the tiller, trimming the sheet with the other, grinning",
+      "environment": [
+        "white wake unrolling behind",
+        "spray flying at the bow",
+        "far shore trees growing larger"
+      ],
+      "scene_transition": "cut to a high aerial-style tracking shot; the whole lake and both shores are in frame for the first time"
+    },
+    "duck": {
+      "camera": {
+        "move": "close_push",
+        "from": "hero at the tiller",
+        "to": "the duck settling on the bow"
+      },
+      "character_action": "hero ducks as the duck lands, stares, then shrugs and salutes it",
+      "environment": [
+        "bow cutting the water",
+        "the duck riding the prow",
+        "far shore close now"
+      ],
+      "scene_transition": "cut to a close shot at the bow; a duck drops into frame and lands on the prow"
+    },
+    "win": {
+      "temp": [
+        {
+          "kind": "asset",
+          "slug": "wooden_barrels_01",
+          "name": "barrel7",
+          "loc": [
+            0.6,
+            37.0,
+            0.5
+          ],
+          "scale": 0.9
+        }
+      ],
+      "camera": {
+        "move": "dolly_in",
+        "from": "far shore beach wide",
+        "to": "the stacked barrels and the hero between them"
+      },
+      "character_action": "hero rolls each barrel up the beach, stacks them, then throws both arms up",
+      "environment": [
+        "far shore beach",
+        "grass and trees of the far shore",
+        "the boat anchored behind him"
+      ],
+      "scene_transition": "cut to the far shore beach; first time the camera stands on the destination shore"
+    },
+    "payoff": {
+      "temp": [
+        {
+          "kind": "asset",
+          "slug": "dead_quiver_branch_01",
+          "name": "oldlog",
+          "loc": [
+            -1.0,
+            38.0,
+            0.3
+          ],
+          "scale": 1.1
+        }
+      ],
+      "camera": {
+        "move": "low_push",
+        "from": "grass level beside the old dugout",
+        "to": "the sailboat anchored behind it"
+      },
+      "character_action": "hero sits on the old dugout's rim and pats it like an old friend",
+      "environment": [
+        "the retired dugout pulled up on the grass",
+        "the finished sailboat at anchor",
+        "evening light"
+      ],
+      "scene_transition": "cut to grass level on the far shore; the stage-2 dugout lies retired in front of the finished boat"
+    },
+    "end": {
+      "add": [
+        {
+          "kind": "asset",
+          "slug": "rock_07",
+          "name": "shorerock",
+          "loc": [
+            1.6,
+            37.5,
+            0.3
+          ],
+          "scale": 1.0
+        }
+      ],
+      "camera": {
+        "move": "pull_back_high",
+        "from": "hero and barrels on the far shore",
+        "to": "whole lake, both shores and the boat in one frame"
+      },
+      "character_action": "hero stands between the barrels and the boat with both arms raised to the sky",
+      "environment": [
+        "full lake panorama",
+        "home shore far behind",
+        "the finished sailing boat complete"
+      ],
+      "scene_transition": "final pull-back to the widest framing of the piece; the whole crossing is visible at once"
+    }
+  }
+}

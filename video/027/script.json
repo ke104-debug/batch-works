@@ -1,0 +1,87 @@
+{
+  "title": "This Boat Takes 4 Failures to Cross the Lake",
+  "voice": "am_michael",
+  "lines": [
+    [
+      "hook",
+      "Three barrels must cross the lake. He lashes four logs into a raft."
+    ],
+    [
+      "f1",
+      "But the loose logs roll apart, and the raft breaks up under him."
+    ],
+    [
+      "w1",
+      "So he chops one fat log hollow. A dugout canoe."
+    ],
+    [
+      "f2",
+      "But the round hull rolls over, and the dugout capsizes."
+    ],
+    [
+      "w2",
+      "So he builds flat: a plank bottom, ribs, and wide sides."
+    ],
+    [
+      "r2",
+      "It floats flat and steady. One barrel rides dry."
+    ],
+    [
+      "f3",
+      "But the seams leak. Water creeps in, and the boat swamps."
+    ],
+    [
+      "w3",
+      "So he caulks every seam with oakum and hot pitch."
+    ],
+    [
+      "r3",
+      "Bone dry. All three barrels load aboard."
+    ],
+    [
+      "slow",
+      "But oars crawl. The far shore stays far away."
+    ],
+    [
+      "w4",
+      "So he plants a mast and raises a sail."
+    ],
+    [
+      "f4",
+      "But one gust heels it over, and the sail drags him under."
+    ],
+    [
+      "w5",
+      "So he hangs a deep keel and loads stones low."
+    ],
+    [
+      "r4",
+      "The next gust hits. It heels, pauses, and stands back up."
+    ],
+    [
+      "cross",
+      "Now it runs. Spray flies, and the shore rushes closer."
+    ],
+    [
+      "duck",
+      "A duck lands on the bow. First passenger, no ticket."
+    ],
+    [
+      "win",
+      "He rolls the barrels ashore. Delivered, dry, and upright."
+    ],
+    [
+      "payoff",
+      "Real dugout canoes crossed lakes ten thousand years ago."
+    ],
+    [
+      "end",
+      "Four failures built the boat. Congratulations, you built a sailboat."
+    ]
+  ],
+  "sources": [
+    "Pesse canoe (Netherlands), oldest known boat, c. 8000 BCE - payoff line"
+  ],
+  "format": "evolution_ladder",
+  "lead": 0.25
+}
