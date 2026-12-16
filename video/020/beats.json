@@ -1,0 +1,49 @@
+{
+ "beats": [
+  {
+   "name": "f1",
+   "text": "Sleep under a flat rock slab. The rain runs straight in.",
+   "start": 0.25,
+   "dur": 3.585
+  },
+  {
+   "name": "w1",
+   "text": "So he raises the slab on boulders.",
+   "start": 3.905,
+   "dur": 2.409
+  },
+  {
+   "name": "f2",
+   "text": "But the wind lifts the whole roof.",
+   "start": 6.384,
+   "dur": 2.409
+  },
+  {
+   "name": "w2",
+   "text": "So he weighs it with barrels on every corner.",
+   "start": 8.863,
+   "dur": 2.997
+  },
+  {
+   "name": "f3",
+   "text": "But the barrels roll off in the storm.",
+   "start": 11.93,
+   "dur": 2.703
+  },
+  {
+   "name": "w3",
+   "text": "So he locks everything inside a crate frame and rings it with rocks.",
+   "start": 14.703,
+   "dur": 4.174
+  },
+  {
+   "name": "end",
+   "text": "The tent that failed five times stays dry till morning.",
+   "start": 18.947,
+   "dur": 3.291
+  }
+ ],
+ "total": 22.308,
+ "voice": "am_michael",
+ "lead": 0.25
+}

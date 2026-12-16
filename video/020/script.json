@@ -1,0 +1,37 @@
+{
+ "title": "This Tent Takes 5 Failures to Survive the Night",
+ "voice": "am_michael",
+ "lines": [
+  [
+   "f1",
+   "Sleep under a flat rock slab. The rain runs straight in."
+  ],
+  [
+   "w1",
+   "So he raises the slab on boulders."
+  ],
+  [
+   "f2",
+   "But the wind lifts the whole roof."
+  ],
+  [
+   "w2",
+   "So he weighs it with barrels on every corner."
+  ],
+  [
+   "f3",
+   "But the barrels roll off in the storm."
+  ],
+  [
+   "w3",
+   "So he locks everything inside a crate frame and rings it with rocks."
+  ],
+  [
+   "end",
+   "The tent that failed five times stays dry till morning."
+  ]
+ ],
+ "sources": [],
+ "format": "evolution_ladder",
+ "lead": 0.25
+}

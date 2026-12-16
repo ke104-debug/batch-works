@@ -1,0 +1,343 @@
+{
+ "mood": {
+  "f1": [
+   0.4,
+   0.52,
+   0.64
+  ],
+  "f3": [
+   0.5,
+   0.56,
+   0.6
+  ],
+  "f5": [
+   0.6,
+   0.58,
+   0.52
+  ],
+  "end": [
+   0.72,
+   0.62,
+   0.36
+  ]
+ },
+ "ground": [
+  0.35,
+  0.33,
+  0.26
+ ],
+ "embers": true,
+ "environment": {
+  "ground_texture": "gravel",
+  "background": "hdri:evening_sky",
+  "scatter": [
+   "fern_02",
+   "rock_07",
+   "boulder_01"
+  ]
+ },
+ "beats": {
+  "f1": {
+   "temp": [
+    {
+     "kind": "asset",
+     "slug": "old_military_crate",
+     "name": "p0a",
+     "loc": [
+      -0.4,
+      0,
+      0.4
+     ],
+     "scale": 0.9
+    },
+    {
+     "kind": "asset",
+     "slug": "boulder_01",
+     "name": "p0b",
+     "loc": [
+      0.45,
+      -0.2,
+      0.35
+     ],
+     "scale": 0.8
+    }
+   ],
+   "camera": {
+    "move": "pull_back",
+    "from": "wide",
+    "to": "close"
+   },
+   "character_action": "hero jumps aside as the piece moves",
+   "environment": [
+    "gravel shore",
+    "dusk sky"
+   ],
+   "events": [
+    {
+     "type": "drop",
+     "prop": "p0a",
+     "at": 0.5
+    }
+   ],
+   "face": "shocked",
+   "failure_visual": "the build visibly fails: pieces topple, slide and scatter"
+  },
+  "w1": {
+   "temp": [
+    {
+     "kind": "asset",
+     "slug": "stone_fire_pit",
+     "name": "p1a",
+     "loc": [
+      -0.4,
+      0,
+      0.4
+     ],
+     "scale": 0.9
+    },
+    {
+     "kind": "asset",
+     "slug": "fern_02",
+     "name": "p1b",
+     "loc": [
+      0.45,
+      -0.2,
+      0.35
+     ],
+     "scale": 0.8
+    }
+   ],
+   "camera": {
+    "move": "orbit",
+    "from": "wide",
+    "to": "close"
+   },
+   "character_action": "hero hammers it twice and nods",
+   "environment": [
+    "storm clouds",
+    "wet stones"
+   ]
+  },
+  "f2": {
+   "temp": [
+    {
+     "kind": "asset",
+     "slug": "rock_07",
+     "name": "p2a",
+     "loc": [
+      -0.4,
+      0,
+      0.4
+     ],
+     "scale": 0.9
+    },
+    {
+     "kind": "asset",
+     "slug": "wooden_barrels_01",
+     "name": "p2b",
+     "loc": [
+      0.45,
+      -0.2,
+      0.35
+     ],
+     "scale": 0.8
+    }
+   ],
+   "camera": {
+    "move": "close_up",
+    "from": "wide",
+    "to": "close"
+   },
+   "character_action": "hero wipes his brow and circles the build, inspecting",
+   "environment": [
+    "valley below",
+    "village lights"
+   ],
+   "events": [
+    {
+     "type": "bob",
+     "prop": "p2a",
+     "at": 0.5
+    }
+   ],
+   "face": "shocked",
+   "failure_visual": "the build visibly fails: pieces topple, slide and scatter"
+  },
+  "w2": {
+   "temp": [
+    {
+     "kind": "asset",
+     "slug": "boulder_01",
+     "name": "p3a",
+     "loc": [
+      -0.4,
+      0,
+      0.4
+     ],
+     "scale": 0.9
+    },
+    {
+     "kind": "asset",
+     "slug": "wooden_bucket_01",
+     "name": "p3b",
+     "loc": [
+      0.45,
+      -0.2,
+      0.35
+     ],
+     "scale": 0.8
+    }
+   ],
+   "camera": {
+    "move": "wide_rise",
+    "from": "wide",
+    "to": "close"
+   },
+   "character_action": "hero hauls the piece into place and steps back, hands on hips",
+   "environment": [
+    "riverbank rocks",
+    "fern clusters"
+   ]
+  },
+  "f3": {
+   "temp": [
+    {
+     "kind": "asset",
+     "slug": "fern_02",
+     "name": "p4a",
+     "loc": [
+      -0.4,
+      0,
+      0.4
+     ],
+     "scale": 0.9
+    },
+    {
+     "kind": "asset",
+     "slug": "old_military_crate",
+     "name": "p4b",
+     "loc": [
+      0.45,
+      -0.2,
+      0.35
+     ],
+     "scale": 0.8
+    }
+   ],
+   "camera": {
+    "move": "push_in",
+    "from": "wide",
+    "to": "close"
+   },
+   "character_action": "hero drags it, slips, and catches himself",
+   "environment": [
+    "gravel shore",
+    "dusk sky"
+   ],
+   "events": [
+    {
+     "type": "drop",
+     "prop": "p4a",
+     "at": 0.5
+    }
+   ],
+   "face": "shocked",
+   "failure_visual": "the build visibly fails: pieces topple, slide and scatter"
+  },
+  "w3": {
+   "temp": [
+    {
+     "kind": "asset",
+     "slug": "wooden_barrels_01",
+     "name": "p5a",
+     "loc": [
+      -0.4,
+      0,
+      0.4
+     ],
+     "scale": 0.9
+    },
+    {
+     "kind": "asset",
+     "slug": "stone_fire_pit",
+     "name": "p5b",
+     "loc": [
+      0.45,
+      -0.2,
+      0.35
+     ],
+     "scale": 0.8
+    }
+   ],
+   "camera": {
+    "move": "dolly_left",
+    "from": "wide",
+    "to": "close"
+   },
+   "character_action": "hero lifts with both arms, knees bent, straining",
+   "environment": [
+    "storm clouds",
+    "wet stones"
+   ]
+  },
+  "end": {
+   "temp": [
+    {
+     "kind": "asset",
+     "slug": "wooden_bucket_01",
+     "name": "p6a",
+     "loc": [
+      -0.4,
+      0,
+      0.4
+     ],
+     "scale": 0.9
+    },
+    {
+     "kind": "asset",
+     "slug": "rock_07",
+     "name": "p6b",
+     "loc": [
+      0.45,
+      -0.2,
+      0.35
+     ],
+     "scale": 0.8
+    }
+   ],
+   "camera": {
+    "move": "low_angle",
+    "from": "wide",
+    "to": "close"
+   },
+   "character_action": "hero tests the build with a hard shove",
+   "environment": [
+    "valley below",
+    "village lights"
+   ],
+   "face": "happy",
+   "shot": [
+    [
+     8.0,
+     -8.0,
+     4.0
+    ],
+    [
+     0,
+     0,
+     1.4
+    ],
+    [
+     6.0,
+     -6.0,
+     3.2
+    ],
+    [
+     0,
+     0,
+     1.6
+    ]
+   ]
+  }
+ }
+}
